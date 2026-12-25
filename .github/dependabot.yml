@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: "nix"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # A revision is proposed once it is a week old: long enough for a
+    # compromised or broken upstream commit to be noticed and reverted before
+    # dependabot-auto-merge.yml lands it.
+    cooldown:
+      default-days: 7
+  # The dev shell's own flake, which locks lefthook and its own nixpkgs.
+  - package-ecosystem: "nix"
+    directory: "/devshells"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
